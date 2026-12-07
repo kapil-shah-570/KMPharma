@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.data/
+
+# Secrets and local data: never commit (also covered per app, repeated here for safety)
+.env
+.env.*
+!.env.example
+.storage/

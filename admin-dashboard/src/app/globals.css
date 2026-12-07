@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * KM Pharma design system
+ * Brand palette:  ice #F3FBFF · mist #CDEFFF · sky #7AD9FF · brand #1AA3D9 · deep #123B4A
+ * brand-600 (#0B7BA8) is a deeper step of #1AA3D9 used for filled buttons/links so white text meets WCAG AA (≈4.8:1).
+ */
+@theme inline {
+  --color-brand-50: #f3fbff;
+  --color-brand-100: #cdefff;
+  --color-brand-300: #7ad9ff;
+  --color-brand-500: #1aa3d9;
+  --color-brand-600: #0b7ba8;
+  --color-brand-900: #123b4a;
+  --color-brand-950: #0a2530;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-highlight: var(--highlight);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-card: 0 1px 2px rgb(18 59 74 / 0.04), 0 1px 3px rgb(18 59 74 / 0.06);
+  --shadow-raised: 0 4px 12px -2px rgb(18 59 74 / 0.08), 0 2px 4px -2px rgb(18 59 74 / 0.06);
+  --shadow-overlay: 0 16px 40px -8px rgb(18 59 74 / 0.18);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f7fcff;          /* between ice and white: calm app canvas */
+  --surface: #f3fbff;             /* ice: section bands, table headers */
+  --foreground: #123b4a;          /* deep */
+  --card: #ffffff;
+  --card-foreground: #123b4a;
+  --popover: #ffffff;
+  --popover-foreground: #123b4a;
+  --primary: #0b7ba8;             /* AA-safe brand for filled controls */
+  --primary-foreground: #ffffff;
+  --highlight: #1aa3d9;           /* brand accent (icons, indicators, charts) */
+  --secondary: #e6f7ff;
+  --secondary-foreground: #123b4a;
+  --muted: #eef8fd;
+  --muted-foreground: #4d6b78;    /* ≥4.5:1 on white and on ice */
+  --accent: #cdefff;              /* mist: hover/selected */
+  --accent-foreground: #123b4a;
+  --destructive: #c8342b;
+  --success: #12805c;
+  --warning: #b86e00;
+  --info: #0b7ba8;
+  --border: #d9eef8;
+  --input: #c7e3f0;
+  --ring: #1aa3d9;
+  --chart-1: #1aa3d9;
+  --chart-2: #123b4a;
+  --chart-3: #7ad9ff;
+  --chart-4: #f2a93b;
+  --chart-5: #2bb58a;
+  --sidebar: #123b4a;
+  --sidebar-foreground: #cdefff;
+  --sidebar-primary: #1aa3d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a4d61;
+  --sidebar-accent-foreground: #f3fbff;
+  --sidebar-border: #1d4a5c;
+  --sidebar-ring: #7ad9ff;
+}
+
+.dark {
+  --background: #0a2530;
+  --surface: #0e2d3a;
+  --foreground: #e7f6fd;
+  --card: #0f3140;
+  --card-foreground: #e7f6fd;
+  --popover: #113746;
+  --popover-foreground: #e7f6fd;
+  --primary: #7ad9ff;
+  --primary-foreground: #123b4a;
+  --highlight: #7ad9ff;
+  --secondary: #16404f;
+  --secondary-foreground: #e7f6fd;
+  --muted: #133a49;
+  --muted-foreground: #9dc3d3;
+  --accent: #174a5d;
+  --accent-foreground: #f3fbff;
+  --destructive: #ff7a70;
+  --success: #4fd1a5;
+  --warning: #f5b955;
+  --info: #7ad9ff;
+  --border: rgb(205 239 255 / 0.12);
+  --input: rgb(205 239 255 / 0.18);
+  --ring: #7ad9ff;
+  --chart-1: #7ad9ff;
+  --chart-2: #1aa3d9;
+  --chart-3: #cdefff;
+  --chart-4: #f5b955;
+  --chart-5: #4fd1a5;
+  --sidebar: #071c24;
+  --sidebar-foreground: #cdefff;
+  --sidebar-primary: #7ad9ff;
+  --sidebar-primary-foreground: #123b4a;
+  --sidebar-accent: #12384a;
+  --sidebar-accent-foreground: #f3fbff;
+  --sidebar-border: rgb(205 239 255 / 0.1);
+  --sidebar-ring: #7ad9ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight; /* colour is inherited so headings on dark brand sections stay light */
+  }
+  ::selection {
+    background: #cdefff;
+    color: #123b4a;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Thin, brand-tinted scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page canvas with a faint brand wash at the top */
+  .app-canvas {
+    background:
+      radial-gradient(1200px 320px at 0% -10%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+      var(--background);
+  }
+  .surface-band {
+    @apply rounded-xl border bg-surface;
+  }
+  .brand-gradient {
+    background: linear-gradient(135deg, #123b4a 0%, #0b7ba8 55%, #1aa3d9 100%);
+  }
+  .brand-gradient-soft {
+    background: linear-gradient(180deg, #f3fbff 0%, #ffffff 100%);
+  }
+  .dark .brand-gradient-soft {
+    background: linear-gradient(180deg, #0e2d3a 0%, #0a2530 100%);
+  }
+  .kpi-value {
+    @apply text-2xl font-semibold tabular-nums tracking-tight;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}

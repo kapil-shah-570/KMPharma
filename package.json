@@ -1,0 +1,26 @@
+{
+  "name": "kmpharma",
+  "private": true,
+  "description": "KM Pharma monorepo: backend API + company, buyer and admin portals. One command runs everything.",
+  "scripts": {
+    "postinstall": "bash scripts/install.sh",
+    "install:all": "bash scripts/install.sh",
+    "infra": "bash scripts/infra.sh",
+    "infra:stop": "mongod --dbpath .data/mongo --shutdown || true; docker compose -f backend/docker-compose.yml stop 2>/dev/null || true",
+    "seed": "npm --prefix backend run seed",
+    "seed:demo": "npm --prefix backend run seed:demo",
+    "dev": "bash scripts/dev.sh dev",
+    "start:all": "bash scripts/dev.sh dev",
+    "build": "bash scripts/build.sh",
+    "start": "bash scripts/dev.sh start",
+    "lint": "concurrently -g -n company,buyer,admin \"npm --prefix company-dashboard run lint\" \"npm --prefix buyer-marketplace run lint\" \"npm --prefix admin-dashboard run lint\"",
+    "typecheck": "concurrently -g -n api,company,buyer,admin \"npm --prefix backend run typecheck\" \"cd company-dashboard && npx tsc --noEmit\" \"cd buyer-marketplace && npx tsc --noEmit\" \"cd admin-dashboard && npx tsc --noEmit\"",
+    "test": "npm --prefix backend test"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
