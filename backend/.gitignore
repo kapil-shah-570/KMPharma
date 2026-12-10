@@ -7,3 +7,6 @@ coverage/
 *.log
 .DS_Store
 .storage/
+.env.example
+
+.env.local
