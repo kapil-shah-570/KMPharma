@@ -71,3 +71,21 @@ export const env = parsed.data
 export const isProd = env.NODE_ENV === "production" || env.NODE_ENV === "staging"
 export const isTest = env.NODE_ENV === "test"
 export const corsOrigins = env.CORS_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean)
+
+/**
+ * Deployment sanity check. On a hosting platform (Render sets RENDER=true; others are caught via NODE_ENV) a database
+ * address pointing at this machine (localhost / 127.0.0.1) can never work: it means the laptop .env was copied.
+ * Stop with an explanation instead of a wall of connection errors.
+ */
+const deployed = !!process.env.RENDER || isProd
+if (deployed && !isTest) {
+  const local = (u: string) => /\/\/(?:[^@/]*@)?(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::|\/|$)/i.test(u)
+  const problems: string[] = []
+  if (local(env.MONGODB_URI)) problems.push("MONGODB_URI points to localhost. Use a hosted MongoDB (e.g. MongoDB Atlas: mongodb+srv://USER:PASS@cluster.xxxxx.mongodb.net/kmpharma).")
+  if (local(env.REDIS_URL)) problems.push("REDIS_URL points to localhost. Use a hosted Redis (Render Key Value internal URL, or Upstash rediss://…).")
+  if (process.env.RENDER && env.NODE_ENV !== "production") problems.push(`NODE_ENV is "${env.NODE_ENV}". Set NODE_ENV=production (secure cookies, HSTS, no /docs, generic errors).`)
+  if (problems.length) {
+    console.error(`\n❌ Deployment configuration problem (set these in your host's Environment settings, not in a committed file):\n - ${problems.join("\n - ")}\n`)
+    process.exit(1)
+  }
+}
